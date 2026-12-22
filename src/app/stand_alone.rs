@@ -3,12 +3,12 @@ use std::path::Path;
 use crate::{
     helpers::{
         help::print_help_img,
-        path::{get_abs_path, get_existing_abs_path},
+        path::{get_abs_path, get_existing_abs_path, get_may_exist_abs_path},
         patterns::expand_patterns,
     },
     operations::{
-        add::add_to_img, build::rebuild_img, extract::extract_from_img, find::find_in_img,
-        list::list_img, list_names::list_names_img, remove::remove_from_img,
+        add::add_to_img, build::rebuild_img, create::create_empty_img, extract::extract_from_img,
+        find::find_in_img, list::list_img, list_names::list_names_img, remove::remove_from_img,
     },
 };
 
@@ -25,6 +25,15 @@ pub fn run_stand_alone(args: Vec<String>) -> std::io::Result<()> {
                 && img_path.extension().is_some_and(|ext| ext == "img")
             {
                 rebuild_img(img_path, None, &args[2])?;
+            } else {
+                println!("Try: {} --help, for more details", args[0]);
+            }
+        }
+        "-c" => {
+            if args.len() >= 3
+                && let Some(img_path) = get_may_exist_abs_path(&args[2])
+            {
+                create_empty_img(img_path, &args[2])?;
             } else {
                 println!("Try: {} --help, for more details", args[0]);
             }

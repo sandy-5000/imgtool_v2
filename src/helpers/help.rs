@@ -4,6 +4,7 @@ pub fn print_help_img(command_name: &str) {
 Usage:
     {command_name} --help                                 # Help command
     {command_name} -b      <IMG-path>                     # Build the IMG archive
+    {command_name} -c      <IMG-path>                     # Create a empty IMG file
     {command_name} -l      <IMG-path>                     # List all files in IMG
     {command_name} -lc     <IMG-path>                     # List all files in chunks
     {command_name} -ls     <IMG-path>                     # List all files names
